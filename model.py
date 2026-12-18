@@ -44,8 +44,10 @@ def assign_class_labels(inputs, num_classes) -> jnp.ndarray:
     return jnp.argmax(inputs[:,:num_classes],axis = 1).astype(jnp.int32)
     pass
 
-# Step 6 - one_hot_encode_labels (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode_labels
+def one_hot_encode_labels(labels, num_classes) -> jnp.ndarray:
+    return jax.nn.one_hot(labels,num_classes,dtype=jnp.float32)
+    pass
 
 # Step 7 - init_linear_layer (not yet solved)
 # TODO: implement
