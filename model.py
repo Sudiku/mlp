@@ -177,6 +177,9 @@ def train_mlp(params, x, one_hot_targets, learning_rate, num_epochs):
     return cur_params
     pass
 
-# Step 21 - predict_classes (not yet solved)
-# TODO: implement
+# Step 21 - predict_classes
+def predict_classes(params, x) -> jnp.ndarray:
+    logits = mlp_forward(params,x)
+    return jnp.argmax(logits,axis=-1).astype(jnp.int32)
+    pass
 
