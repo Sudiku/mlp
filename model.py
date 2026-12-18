@@ -88,8 +88,14 @@ def relu_activation(x) -> jnp.ndarray:
     return jnp.maximum(x,0)
     pass
 
-# Step 11 - softmax_probabilities (not yet solved)
-# TODO: implement
+# Step 11 - softmax_probabilities
+import jax.numpy as jnp
+
+def softmax_probabilities(logits) -> jnp.ndarray:
+    shift = logits - jnp.max(logits,axis=-1,keepdims=True)
+    exp_shift = jnp.exp(shift)
+    return ((exp_shift)/jnp.sum(exp_shift,axis=-1,keepdims=True))
+    pass
 
 # Step 12 - mlp_forward (not yet solved)
 # TODO: implement
