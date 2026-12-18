@@ -60,8 +60,18 @@ def init_linear_layer(key, in_dim, out_dim, scale=0.1) -> dict[str,jnp.ndarray]:
             "b": biases}
     pass
 
-# Step 8 - init_mlp_params (not yet solved)
-# TODO: implement
+# Step 8 - init_mlp_params
+def init_mlp_params(key, layer_sizes, scale=0.1):
+   num_layers = len(layer_sizes)-1
+   subkeys = split_prng_key(key,num_layers)
+   params: list[dict[str,jnp.ndarray]] = []
+   for layer_indx in range(num_layers):
+        in_dim = layer_sizes[layer_indx]
+        out_dim = layer_sizes[layer_indx+1]
+        layer_params = init_linear_layer(subkeys[layer_indx],in_dim,out_dim,scale)
+        params.append(layer_params)
+   return params
+pass
 
 # Step 9 - linear_forward (not yet solved)
 # TODO: implement
