@@ -130,8 +130,14 @@ def classification_accuracy(logits, labels) -> jnp.ndarray:
     return jnp.mean(correct.astype((jnp.float32)))
     pass
 
-# Step 16 - loss_fn_of_params (not yet solved)
-# TODO: implement
+# Step 16 - loss_fn_of_params
+import jax
+import jax.numpy as jnp
+
+def loss_fn_of_params(params, x, one_hot_targets) -> jnp.ndarray:
+    logits = mlp_forward(params,x)
+    return cross_entropy_loss(logits,one_hot_targets)
+    pass
 
 # Step 17 - compute_param_grads (not yet solved)
 # TODO: implement
