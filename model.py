@@ -97,8 +97,14 @@ def softmax_probabilities(logits) -> jnp.ndarray:
     return ((exp_shift)/jnp.sum(exp_shift,axis=-1,keepdims=True))
     pass
 
-# Step 12 - mlp_forward (not yet solved)
-# TODO: implement
+# Step 12 - mlp_forward
+def mlp_forward(params, x) -> jnp.ndarray:
+    cur = x
+    for layer_params in params[:-1]:
+        cur = linear_forward(cur,layer_params)
+        cur = relu_activation(cur)
+    return linear_forward(cur,params[-1])
+    pass
 
 # Step 13 - log_softmax_logits (not yet solved)
 # TODO: implement
