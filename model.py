@@ -73,8 +73,12 @@ def init_mlp_params(key, layer_sizes, scale=0.1):
    return params
 pass
 
-# Step 9 - linear_forward (not yet solved)
-# TODO: implement
+# Step 9 - linear_forward
+def linear_forward(x, layer_params):
+    weights = layer_params["W"]
+    biases = layer_params["b"]
+    return x@weights + biases
+    pass
 
 # Step 10 - relu_activation (not yet solved)
 # TODO: implement
