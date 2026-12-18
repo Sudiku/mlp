@@ -147,8 +147,15 @@ def compute_param_grads(params, x, one_hot_targets) -> list[dict[str,jnp.ndarray
     return jax.grad(loss_fn_of_params)(params,x,one_hot_targets)
     pass
 
-# Step 18 - sgd_update_params (not yet solved)
-# TODO: implement
+# Step 18 - sgd_update_params
+import jax
+import jax.numpy as jnp
+
+def sgd_update_params(params, grads, learning_rate) -> list[dict[str,jnp.ndarray]]:
+    return jax.tree_util.tree_map(
+        lambda p,g: p-learning_rate*g,params,grads,
+    )
+    pass
 
 # Step 19 - training_step (not yet solved)
 # TODO: implement
