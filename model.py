@@ -49,8 +49,16 @@ def one_hot_encode_labels(labels, num_classes) -> jnp.ndarray:
     return jax.nn.one_hot(labels,num_classes,dtype=jnp.float32)
     pass
 
-# Step 7 - init_linear_layer (not yet solved)
-# TODO: implement
+# Step 7 - init_linear_layer
+import jax
+import jax.numpy as jnp
+
+def init_linear_layer(key, in_dim, out_dim, scale=0.1) -> dict[str,jnp.ndarray]:
+    weights = sample_normal_matrix(key,(in_dim,out_dim))*scale
+    biases = jnp.zeros((out_dim,),dtype = weights.dtype)
+    return {"W" : weights, 
+            "b": biases}
+    pass
 
 # Step 8 - init_mlp_params (not yet solved)
 # TODO: implement
