@@ -139,8 +139,13 @@ def loss_fn_of_params(params, x, one_hot_targets) -> jnp.ndarray:
     return cross_entropy_loss(logits,one_hot_targets)
     pass
 
-# Step 17 - compute_param_grads (not yet solved)
-# TODO: implement
+# Step 17 - compute_param_grads
+import jax
+import jax.numpy as jnp
+
+def compute_param_grads(params, x, one_hot_targets) -> list[dict[str,jnp.ndarray]]:
+    return jax.grad(loss_fn_of_params)(params,x,one_hot_targets)
+    pass
 
 # Step 18 - sgd_update_params (not yet solved)
 # TODO: implement
