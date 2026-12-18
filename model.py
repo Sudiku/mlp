@@ -114,8 +114,12 @@ def log_softmax_logits(logits) -> jnp.ndarray:
     return shifted - log_sum_exp
     pass
 
-# Step 14 - cross_entropy_loss (not yet solved)
-# TODO: implement
+# Step 14 - cross_entropy_loss
+def cross_entropy_loss(logits, one_hot_targets) -> jnp.ndarray:
+    log_probs = log_softmax_logits(logits)
+    per_sample_loss = -jnp.sum(one_hot_targets*log_probs,axis=-1)
+    return jnp.mean(per_sample_loss)
+    pass
 
 # Step 15 - classification_accuracy (not yet solved)
 # TODO: implement
