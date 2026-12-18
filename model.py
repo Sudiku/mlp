@@ -31,8 +31,13 @@ def sample_normal_matrix(key, shape) -> jnp.ndarray:
     # TODO: return a jnp array of the given shape with i.i.d. N(0,1) samples drawn from key
     pass
 
-# Step 4 - sample_input_features (not yet solved)
-# TODO: implement
+# Step 4 - sample_input_features
+import jax
+import jax.numpy as jnp
+
+def sample_input_features(key, batch_size, num_features) -> jnp.ndarray:
+    return sample_normal_matrix(key,(batch_size,num_features))
+    pass
 
 # Step 5 - assign_class_labels (not yet solved)
 # TODO: implement
