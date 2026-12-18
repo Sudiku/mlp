@@ -1,13 +1,4 @@
-"""
-Build an MLP in JAX from Scratch scaffold.
-
-Run this with: python scaffold.py
-Uses functions defined in model.py.
-"""
-
-from model import *  # noqa: F401, F403 (pulls in your solution functions)
-
-"""End-to-end demo: train a small MLP in JAX from scratch on synthetic data."""
+from model import * 
 import numpy as np
 import jax
 import jax.numpy as jnp
