@@ -21,6 +21,6 @@ python run.py
 # Authors
 
 Aman P Advani - @ VIT Mauritius B.E (Hons)
-Yashadditya Iyaani - @ Woxen Univeristy B.Des(Hons)
+Yashadiitya Iyaani - @ Woxen Univeristy B.Des(Hons)
 
 

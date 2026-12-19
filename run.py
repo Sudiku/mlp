@@ -3,7 +3,7 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 
-from solution import (
+from model import (
     make_prng_key,
     split_prng_key,
     sample_normal_matrix,
