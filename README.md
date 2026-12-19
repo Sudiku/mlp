@@ -1,37 +1,26 @@
-# Build an MLP in JAX from Scratch
+# MLP in jAX to identify hand geastures.
 
 Implement a multi-layer perceptron end-to-end in JAX, from PRNG key handling and parameter initialization to forward passes, loss, autodiff, and SGD training. By the end you'll have a fully working classifier trained with jax.grad and pure functional updates.
+
+# Working of a MLP
+
+A Multi Layer Perceptron is a neural network with a input layer and an output layer but inbetween these two layers lies the hiden layers which
+activation functions are used to turn those layers into a single linear map. The network trains via backpropagation, adjusting weights and biases to minimize a loss function using optimizers such as stochastic gradient descent which is what has been used for this project.
+
+# Advantage of using a MLP instead of a CNN
+
+* CNN and MLPs do solve the same issues, but one of their differenciating factors is the fact that MLPs use less compute making it a better fit for smaller projects such as this with restricted inputs and outputs where in this case we are using it to clasify.
+* CNNs are more Sensitive to change in surroundings causing spurious correlation as a vraible to be taken into consideration. To avoid this chosing a MLP makes more sense.
 
 ## How to run
 
 ```bash
-python scaffold.py
+python run.py
 ```
 
-## Steps
+# Authors
 
-- [x] **1.** make_prng_key
-- [x] **2.** split_prng_key
-- [x] **3.** sample_normal_matrix
-- [x] **4.** sample_input_features
-- [x] **5.** assign_class_labels
-- [x] **6.** one_hot_encode_labels
-- [x] **7.** init_linear_layer
-- [x] **8.** init_mlp_params
-- [x] **9.** linear_forward
-- [x] **10.** relu_activation
-- [x] **11.** softmax_probabilities
-- [x] **12.** mlp_forward
-- [x] **13.** log_softmax_logits
-- [x] **14.** cross_entropy_loss
-- [x] **15.** classification_accuracy
-- [x] **16.** loss_fn_of_params
-- [x] **17.** compute_param_grads
-- [x] **18.** sgd_update_params
-- [x] **19.** training_step
-- [x] **20.** train_mlp
-- [x] **21.** predict_classes
+Aman P Advani - @ VIT Mauritius B.E (Hons)
+Yashadditya Iyaani - @ Woxen Univeristy B.Des(Hons)
 
----
 
-Built on Deep-ML.
